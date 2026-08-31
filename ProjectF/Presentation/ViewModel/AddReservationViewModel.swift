@@ -47,7 +47,7 @@ extension AddReservationViewModel: AddReservationViewModelInput {
     task?.cancel()
     task = Task { [weak self] in
       guard let self else { return }
-      state = .loading
+      await set(.loading)
       do {
         try await createTripUseCase.execute(
           request: CreateTripRequest(
@@ -57,17 +57,31 @@ extension AddReservationViewModel: AddReservationViewModelInput {
             returnNumber: returnTrimmed
           )
         )
-        state = .idle
-        actions?.didFinish()
+        await finish()
       } catch is CancellationError {
       } catch {
         let message = (error as? LocalizedError)?.errorDescription ?? "조회에 실패했어요. 다시 시도해 주세요."
-        state = .failed(message)
+        await set(.failed(message))
       }
     }
   }
 
   func cancel() {
     task?.cancel()
+  }
+}
+
+// MARK: - Main actor hops
+
+private extension AddReservationViewModel {
+  @MainActor
+  func set(_ state: AddReservationState) {
+    self.state = state
+  }
+
+  @MainActor
+  func finish() {
+    state = .idle
+    actions?.didFinish()
   }
 }

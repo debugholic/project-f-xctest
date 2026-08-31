@@ -41,6 +41,7 @@ final class TripListViewModel: ViewModel, TripListViewModelOutput {
       else { return }
 
       trips
+        .receive(on: DispatchQueue.main)
         .sink { [weak self] trips in self?.trips = trips }
         .store(in: &self.cancellables)
     }
