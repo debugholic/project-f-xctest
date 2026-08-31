@@ -32,7 +32,7 @@ E는 Repository뿐 아니라 **UseCase까지 프로토콜로 뒤집었습니다*
 
 `Actions`(FlowCoordinator로 나가는 출구)도 클로저라 그대로 검증 대상입니다 — `didTapAddReservation`/`didSelectTrip`이 흐름 전환을 요청하는지 확인합니다.
 
-ViewController(UI)와 `TripFormatter`, 실제 네트워킹을 타는 `AeroDataBoxReservationRepositoryImpl`은 범위 밖입니다 — UI 테스트는 P 단계(UI Test) 몫입니다.
+ViewController(UI)와 `TripFormatter`, 실제 네트워킹을 타는 `AeroDataBoxReservationRepositoryImpl`은 범위 밖입니다 — UI 테스트는 Q 단계(UI Test) 몫입니다.
 
 ## 구조
 
@@ -160,15 +160,16 @@ xcodebuild test -project ProjectF.xcodeproj -scheme ProjectF -destination 'platf
 | E | Clean Architecture |
 | **F** | **XCTest** |
 | G | SwiftUI |
-| H | CloudKit |
-| I | APNs |
-| J | Core Data |
-| K | Tuist |
-| L | SPM 모듈화 |
-| M | SwiftData |
-| N | Objective-C + libexif |
-| O | Swift Testing |
-| P | UI Test |
-| Q | CI/CD (GitHub Actions) |
+| H | SPM 모듈화 |
+| I | Tuist |
+| J | Micro Feature Architecture |
+| K | Core Data |
+| L | CloudKit |
+| M | APNs |
+| N | SwiftData |
+| O | Objective-C + libexif |
+| P | Swift Testing |
+| Q | UI Test |
+| R | CI/CD (GitHub Actions) |
 
 각 단계는 별도 레포로 관리합니다.
