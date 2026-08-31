@@ -149,7 +149,7 @@ xcodebuild test -project ProjectF.xcodeproj -scheme ProjectF -destination 'platf
 
 ## Project A-Z
 
-단계마다 새로운 기술 스택을 하나씩 더해가는 iOS 학습 프로젝트입니다.
+실무에서 다뤄온 기술을 단계별로 정리하는 프로젝트입니다.
 
 | | 추가 스택 |
 |---|---|
