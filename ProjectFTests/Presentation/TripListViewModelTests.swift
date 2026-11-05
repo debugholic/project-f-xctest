@@ -49,14 +49,14 @@ final class TripListViewModelTests: XCTestCase {
     let sut = makeSUT(deleteTripUseCase: deleteTripUseCase)
     let trip = Trip(outbound: Fixtures.flightLeg())
 
+    // didDeleteTrip은 비구조적 Task에서 UseCase를 호출하므로, 실제 호출 시점에 맞춰 기다린다.
+    let deleted = expectation(description: "삭제 전달")
+    deleteTripUseCase.onExecute = { deleted.fulfill() }
+
     sut.didDeleteTrip(trip)
 
-    let deleted = expectation(description: "삭제 전달")
-    DispatchQueue.main.async {
-      XCTAssertEqual(deleteTripUseCase.deletedTrips, [trip])
-      deleted.fulfill()
-    }
     wait(for: [deleted], timeout: 1.0)
+    XCTAssertEqual(deleteTripUseCase.deletedTrips, [trip])
   }
 
   func test_didTapAddReservation_requestsFlow() {

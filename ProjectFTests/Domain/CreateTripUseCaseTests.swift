@@ -91,6 +91,21 @@ final class CreateTripUseCaseTests: XCTestCase {
     }
   }
 
+  func test_execute_returnDateBeforeOutbound_throwsInvalidDateRangeWithoutFetching() async {
+    let returnDate = Fixtures.date.addingTimeInterval(-2 * 24 * 60 * 60)
+
+    do {
+      try await sut.execute(
+        request: request(returnDate: returnDate, returnNumber: "KE706")
+      )
+      XCTFail("뒤집힌 기간은 거절돼야 함")
+    } catch {
+      XCTAssertEqual(error as? ReservationError, .invalidDateRange)
+      XCTAssertTrue(reservationRepository.calls.isEmpty)
+      XCTAssertTrue(tripRepository.addedTrips.isEmpty)
+    }
+  }
+
   func test_execute_returnFetchFails_propagatesErrorAndDoesNotAddTrip() async {
     reservationRepository.stub("KE705", with: .success(Fixtures.flightLeg()))
     reservationRepository.stub("KE706", with: .failure(ReservationError.notFound))

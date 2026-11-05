@@ -17,9 +17,11 @@ final class MockCreateTripUseCase: CreateTripUseCase {
 
 final class MockDeleteTripUseCase: DeleteTripUseCase {
   private(set) var deletedTrips: [Trip] = []
+  var onExecute: (() -> Void)?
 
   func execute(request: Trip) {
     deletedTrips.append(request)
+    onExecute?()
   }
 }
 
